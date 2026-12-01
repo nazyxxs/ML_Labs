@@ -1,0 +1,44 @@
+{
+  "variant_id": 17,
+  "n_lo": 3,
+  "n_hi": 8,
+  "n_shape": "більше малих",
+  "wind_max": 5.6,
+  "gust_max": 1.6,
+  "gust_min": 0.5,
+  "goal_dist": [
+    150.0,
+    150.0
+  ],
+  "goal_z": [
+    39.0,
+    39.0
+  ],
+  "cube": [
+    40.0,
+    40.0,
+    20.0
+  ],
+  "v0_max": 6.0,
+  "duration": 30.0,
+  "hz": 20,
+  "sigma_y": {
+    "body": [
+      3.003999,
+      0.966638,
+      0.564212
+    ],
+    "world": [
+      4.052511,
+      4.215998,
+      0.564212
+    ]
+  },
+  "n_stress": 100,
+  "stress_n_range": [
+    8,
+    10
+  ],
+  "stress_wind_max": 7.6,
+  "settings_sha256": "94484b2e68a200c57dbcfb5571b548cf533c0c7a5448410766618f8fa31e1dcd"
+}

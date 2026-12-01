@@ -1,0 +1,58 @@
+# Середовище студентського архіву ЛР4 (корінь архіву ЛР4_варіант_XX.zip; сюди його кладе generator/export.py).
+#
+#   uv sync                        # .venv: Python 3.11 + закріплені залежності (torch — CPU-збірка)
+#   uv run swarm-sim --help        # симулятор як програма (те саме: python -m simulator)
+#
+# Без uv: python3.11 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+# (CPU-збірка torch: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu).
+# Версії збігаються з requirements.txt: torch 2.6 зібраний під NumPy 2.x — інші поєднання дають збій імпорту
+# і змінюють числа еталона. Пінги — ті самі, що в pyproject.toml репозиторію викладача (тест tests/test_generator.py).
+
+[project]
+name = "ml-lab4"
+version = "1.0.0"
+description = "ЛР4 «Імітаційне навчання контролера рою» — архів студента (ОК32 «Машинне навчання», НУ «Львівська політехніка»)"
+readme = "README.md"
+license = { text = "MIT" }        # код; дані карти — ODbL (simulator/view/assets/maps/NOTICE)
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "numpy==2.1.3",
+    "pandas==2.2.3",
+    "pyarrow==18.1.0",
+    "pyyaml==6.0.2",
+    "torch==2.6.0",
+    "onnx==1.23.2",                       # формат моделі симулятора (simulator/modelfile.py)
+    "onnxruntime==1.30.0",                # симулятор виконує моделі ONNX
+    "scikit-learn==1.9.1",                # поліноміальна регресія, ліс тощо
+    "skl2onnx==1.20.0",                   # scikit-learn → ONNX
+    "matplotlib==3.9.4",
+    "pillow==12.3.0",
+]
+
+[project.scripts]
+swarm-sim = "simulator.__main__:main"      # симулятор як програма (без uv: python -m simulator)
+
+[dependency-groups]
+dev = ["pytest==8.3.4"]
+notebooks = ["nbformat==5.10.4", "nbclient==0.10.2", "ipykernel==6.29.5"]
+
+# пакет — лише для команди swarm-sim (uv ставить проєкт у режимі editable: simulator/ береться з кореня архіву)
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["simulator"]
+
+[tool.uv]
+package = true
+default-groups = ["dev"]
+
+# torch без CUDA (≈ 200 МБ замість ≈ 2,5 ГБ): CPU-індекс PyTorch для Linux/Windows, на macOS — PyPI
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
