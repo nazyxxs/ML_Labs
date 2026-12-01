@@ -1,0 +1,20 @@
+# ЛР4 — закріплені сумісні версії (перевірено: Python 3.11, CPU). Те саме для uv — pyproject.toml.
+# torch 2.6 зібраний під NumPy 2.x; поєднання torch < 2.3 з numpy >= 2 дає збій
+# "A module that was compiled using NumPy 1.x cannot be run in NumPy 2.x".
+# CPU-збірка torch (менша): pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+# Симулятор — тека simulator/ у корені архіву: python -m simulator … (або pip install -e . → команда swarm-sim).
+numpy==2.1.3
+pandas==2.2.3
+pyarrow==18.1.0
+pyyaml==6.0.2
+torch==2.6.0
+onnx==1.23.2
+onnxruntime==1.30.0
+scikit-learn==1.9.1
+skl2onnx==1.20.0
+matplotlib==3.9.4
+pytest==8.3.4
+nbformat==5.10.4
+nbclient==0.10.2
+ipykernel==6.29.5
+pillow==12.3.0
